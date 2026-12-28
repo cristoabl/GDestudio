@@ -5,8 +5,9 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Carrusel WebGL: transición de distorsión líquida entre renders,
  * con aberración cromática sutil y zoom Ken Burns continuo.
- * Sin dependencias: WebGL crudo (~6kb). Si WebGL falla, no renderiza nada
- * y queda visible la imagen estática que Hero muestra debajo.
+ * En la portada avanza solo; después lo maneja el scroll a través de `sceneRef`.
+ * Sin dependencias: WebGL crudo (~6kb). Si WebGL falla, avisa con `onFail`
+ * y ScrollExperience muestra la versión estática.
  */
 
 const TRANSITION_MS = 1400;
@@ -32,6 +33,7 @@ uniform vec2 uImgRes0;
 uniform vec2 uImgRes1;
 uniform float uZoom0;
 uniform float uZoom1;
+uniform float uSweep; // 1 = lo maneja el scroll, 0 = carrusel
 
 vec2 coverUv(vec2 uv, vec2 imgRes, float zoom) {
   float rCanvas = uRes.x / uRes.y;
@@ -67,13 +69,19 @@ void main() {
   float n2 = noise(vUv * 11.0 - uTime * 0.05);
   vec2 disp = vec2(n - 0.5, n2 - 0.5) * 0.35;
 
-  vec2 uvA = coverUv(vUv + disp * p, uImgRes0, uZoom0);
-  vec2 uvB = coverUv(vUv - disp * (1.0 - p), uImgRes1, uZoom1);
+  // Con el scroll se puede frenar en cualquier punto: la imagen nueva sube como un
+  // frente y solo se deforma ese borde, así las dos se leen siempre nítidas.
+  float edge = mix(-0.3, 1.3, uProgress);
+  float sweep = 1.0 - smoothstep(edge - 0.2, edge + 0.2, vUv.y + (n - 0.5) * 0.2);
+  float front = 4.0 * sweep * (1.0 - sweep);
+
+  vec2 uvA = coverUv(vUv + disp * mix(p, front * 0.3, uSweep), uImgRes0, uZoom0);
+  vec2 uvB = coverUv(vUv - disp * mix(1.0 - p, front * 0.3, uSweep), uImgRes1, uZoom1);
 
   vec4 colA = texture2D(uTex0, uvA);
 
   // Aberración cromática sutil en la imagen entrante
-  float ab = 0.012 * intensity;
+  float ab = mix(0.012 * intensity, 0.002 * front, uSweep);
   vec4 colB = vec4(
     texture2D(uTex1, uvB + vec2(ab, 0.0)).r,
     texture2D(uTex1, uvB).g,
@@ -81,23 +89,36 @@ void main() {
     1.0
   );
 
-  gl_FragColor = mix(colA, colB, p);
+  gl_FragColor = mix(colA, colB, mix(p, sweep, uSweep));
 }`;
+
+/** Imagen elegida por el scroll. `null` es la que el carrusel dejó en pantalla. */
+export type CanvasScene = {
+  from: number | null;
+  to: number | null;
+  blend: number;
+  zoomFrom: number;
+  zoomTo: number;
+};
 
 interface HeroCanvasProps {
   images: { src: string }[];
   index: number;
+  /** El scroll escribe acá; se lee en cada cuadro sin volver a renderizar React. */
+  sceneRef: React.RefObject<CanvasScene>;
+  onFail: () => void;
 }
 
 type Tex = { texture: WebGLTexture; width: number; height: number; loaded: boolean };
 
-export default function HeroCanvas({ images, index }: HeroCanvasProps) {
+export default function HeroCanvas({ images, index, sceneRef, onFail }: HeroCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const indexRef = useRef(index);
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
 
-  indexRef.current = index;
+  useEffect(() => {
+    indexRef.current = index;
+  }, [index]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -105,7 +126,7 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
 
     const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
     if (!gl) {
-      setFailed(true);
+      onFail();
       return;
     }
 
@@ -121,7 +142,7 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
     gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      setFailed(true);
+      onFail();
       return;
     }
     gl.useProgram(program);
@@ -144,6 +165,7 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
       imgRes1: gl.getUniformLocation(program, "uImgRes1"),
       zoom0: gl.getUniformLocation(program, "uZoom0"),
       zoom1: gl.getUniformLocation(program, "uZoom1"),
+      sweep: gl.getUniformLocation(program, "uSweep"),
     };
     gl.uniform1i(u.tex0, 0);
     gl.uniform1i(u.tex1, 1);
@@ -158,8 +180,9 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
     });
 
     let disposed = false;
+    const requested: Promise<void>[] = [];
     const loadTexture = (i: number) =>
-      new Promise<void>((resolve) => {
+      (requested[i] ??= new Promise<void>((resolve) => {
         const el = new window.Image();
         el.crossOrigin = "anonymous";
         el.onload = () => {
@@ -178,7 +201,7 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
         };
         el.onerror = () => resolve();
         el.src = images[i].src;
-      });
+      }));
 
     // Carga escalonada: la primera imagen ya, el resto de a una en segundo plano
     // para no competir con la carga inicial de la página.
@@ -190,6 +213,9 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
       }
     })();
 
+    // Último cuadro dibujado por el scroll: con la página quieta no se redibuja.
+    let lastDrawn = "";
+
     // --- Resize ---
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -199,6 +225,7 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
         canvas.width = w;
         canvas.height = h;
         gl.viewport(0, 0, w, h);
+        lastDrawn = "";
       }
     };
     resize();
@@ -221,12 +248,63 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
     let transitionStart = 0;
     let slideStart = performance.now();
     let firstFrame = false;
+    let heldZoom = 1;
     let raf = 0;
+
+    const draw = (now: number, t0: Tex, t1: Tex, progress: number, zoom0: number, zoom1: number, sweep: 0 | 1) => {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, t0.texture);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, t1.texture);
+
+      gl.uniform1f(u.progress, progress);
+      gl.uniform1f(u.time, now / 1000);
+      gl.uniform2f(u.res, canvas.width, canvas.height);
+      gl.uniform2f(u.imgRes0, t0.width, t0.height);
+      gl.uniform2f(u.imgRes1, t1.width, t1.height);
+      gl.uniform1f(u.zoom0, zoom0);
+      gl.uniform1f(u.zoom1, zoom1);
+      gl.uniform1f(u.sweep, sweep);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
 
     const render = (now: number) => {
       raf = requestAnimationFrame(render);
 
       if (!visible) return;
+
+      const scene = sceneRef.current;
+      if (scene.from !== null || scene.blend > 0) {
+        // Si el scroll llegó en medio de un cambio del carrusel, queda la imagen que dominaba.
+        if (next !== current) {
+          if (now - transitionStart > TRANSITION_MS / 2) {
+            current = next;
+            slideStart = now;
+          }
+          next = current;
+        }
+        const from = scene.from ?? current;
+        const to = scene.to ?? current;
+        loadTexture(from);
+        loadTexture(to);
+
+        const key = [from, to, scene.blend, scene.zoomFrom, textures[from].loaded, textures[to].loaded].join();
+        if (key === lastDrawn) return;
+        lastDrawn = key;
+        if (!firstFrame) {
+          firstFrame = true;
+          setReady(true);
+        }
+        const drift = scene.from === null ? heldZoom : 1;
+        draw(now, textures[from], textures[to], scene.blend, scene.zoomFrom * drift, scene.zoomTo, 1);
+        return;
+      }
+      if (lastDrawn) {
+        // Al volver a la portada el zoom sigue desde donde había quedado.
+        lastDrawn = "";
+        slideStart = now - ((heldZoom - 1) / KEN_BURNS_PER_SEC) * 1000;
+      }
 
       const target = indexRef.current;
       let inTransition = next !== current;
@@ -259,20 +337,8 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
       const zoom0 = 1 + ((now - slideStart) / 1000) * KEN_BURNS_PER_SEC;
       const zoom1 = 1 + ((progress * TRANSITION_MS) / 1000) * KEN_BURNS_PER_SEC;
 
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, t0.texture);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, t1.texture);
-
-      gl.uniform1f(u.progress, progress);
-      gl.uniform1f(u.time, now / 1000);
-      gl.uniform2f(u.res, canvas.width, canvas.height);
-      gl.uniform2f(u.imgRes0, t0.width, t0.height);
-      gl.uniform2f(u.imgRes1, t1.width, t1.height);
-      gl.uniform1f(u.zoom0, Math.min(zoom0, 1.18));
-      gl.uniform1f(u.zoom1, Math.min(zoom1, 1.18));
-
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      heldZoom = Math.min(zoom0, 1.18);
+      draw(now, t0, t1, progress, heldZoom * scene.zoomFrom, Math.min(zoom1, 1.18) * scene.zoomFrom, 0);
     };
     raf = requestAnimationFrame(render);
 
@@ -287,8 +353,6 @@ export default function HeroCanvas({ images, index }: HeroCanvasProps) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  if (failed) return null;
 
   return (
     <canvas

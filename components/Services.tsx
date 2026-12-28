@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
+import RevealHeading from "./RevealHeading";
 import {
   BuildingStorefrontIcon,
   WrenchScrewdriverIcon,
@@ -51,7 +52,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="py-24 md:py-32 bg-marfil border-t border-linea">
+    <section id="services" className="relative py-24 md:py-32 bg-marfil border-t border-linea">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <motion.div
@@ -61,12 +62,12 @@ export default function Services() {
             transition={{ duration: 0.6 }}
           >
             <div className="flex items-baseline justify-center gap-4 mb-4">
-              <span className="text-sm tracking-[0.25em] text-bronce">02</span>
+              <span className="text-sm tracking-[0.25em] text-bronce-texto">02</span>
               <h2 className="eyebrow">Especialidad</h2>
             </div>
-            <h3 className="text-4xl md:text-5xl font-medium text-tierra mb-6">
+            <RevealHeading className="text-4xl md:text-5xl font-medium text-tierra mb-6">
               Arquitectura &amp; diseño comercial
-            </h3>
+            </RevealHeading>
             <p className="text-texto-suave text-lg text-balance font-light leading-relaxed">
               Soluciones integrales de diseño y remodelación de locales comerciales enfocadas en resultados reales de negocio.
             </p>
@@ -97,7 +98,7 @@ export default function Services() {
               </p>
               <Link
                 href={service.href}
-                className="text-xs uppercase tracking-[0.25em] text-bronce hover:text-tierra transition-colors"
+                className="text-xs uppercase tracking-[0.25em] text-bronce-texto hover:text-tierra transition-colors"
               >
                 Ver servicio →
               </Link>

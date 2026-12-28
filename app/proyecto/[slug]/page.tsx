@@ -165,26 +165,26 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 {/* Ficha técnica */}
                 <dl className="border-t border-linea divide-y divide-linea mb-8">
                   <div className="flex justify-between gap-4 py-4">
-                    <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce self-center">Ubicación</dt>
+                    <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce-texto self-center">Ubicación</dt>
                     <dd className="text-sm text-tierra text-right font-light">{project.location}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-4">
-                    <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce self-center">Año</dt>
+                    <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce-texto self-center">Año</dt>
                     <dd className="text-sm text-tierra text-right font-light">{project.year}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-4">
-                    <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce self-center">Categoría</dt>
+                    <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce-texto self-center">Categoría</dt>
                     <dd className="text-sm text-tierra text-right font-light">{project.category}</dd>
                   </div>
                   {project.area && (
                     <div className="flex justify-between gap-4 py-4">
-                      <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce self-center">Superficie</dt>
+                      <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce-texto self-center">Superficie</dt>
                       <dd className="text-sm text-tierra text-right font-light">{project.area}</dd>
                     </div>
                   )}
                   {project.services && (
                     <div className="flex justify-between gap-4 py-4">
-                      <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce self-center">Servicios</dt>
+                      <dt className="text-[10px] uppercase tracking-[0.25em] text-bronce-texto self-center">Servicios</dt>
                       <dd className="text-sm text-tierra text-right font-light">{project.services.join(" · ")}</dd>
                     </div>
                   )}
@@ -195,7 +195,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     href={`/servicios/${relatedService.slug}`}
                     className="group block border border-linea bg-crudo hover:border-arena transition-colors p-6 mb-8"
                   >
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-bronce block mb-2">Servicio</span>
+                    <span className="text-[10px] uppercase tracking-[0.25em] text-bronce-texto block mb-2">Servicio</span>
                     <span className="text-lg font-medium text-tierra block mb-2 group-hover:translate-x-1 transition-transform">
                       {relatedService.title}
                     </span>
@@ -228,13 +228,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <section className="border-t border-linea bg-crudo">
         <div className="grid grid-cols-2 divide-x divide-linea">
           <Link href={`/proyecto/${prevProject.slug}`} className="group p-8 md:p-16 flex flex-col items-start hover:bg-marfil transition-colors">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-bronce mb-3">Anterior</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-bronce-texto mb-3">Anterior</span>
             <span className="text-xl md:text-3xl font-medium text-tierra group-hover:-translate-x-2 transition-transform">
               {prevProject.name}
             </span>
           </Link>
           <Link href={`/proyecto/${nextProject.slug}`} className="group p-8 md:p-16 flex flex-col items-end text-right hover:bg-marfil transition-colors">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-bronce mb-3">Siguiente</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-bronce-texto mb-3">Siguiente</span>
             <span className="text-xl md:text-3xl font-medium text-tierra group-hover:translate-x-2 transition-transform">
               {nextProject.name}
             </span>

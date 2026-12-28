@@ -19,8 +19,8 @@ export default function Footer() {
   return (
     <footer className="bg-noche border-t border-crudo/10 pt-16 pb-8">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-8 mb-16">
-          <div className="col-span-1 md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-12 md:gap-8 mb-16">
+          <div className="col-span-1 md:col-span-3 lg:col-span-2">
             <Link href="/" className="inline-flex flex-col gap-2 mb-6" aria-label="GD Estudio — Inicio">
               <span className="text-3xl leading-none font-medium tracking-wide text-crudo">GD</span>
               <span className="text-[10px] font-normal tracking-[0.55em] text-arena">ESTUDIO</span>
@@ -84,8 +84,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-crudo/10 text-xs font-light text-arena-suave">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 pr-0 md:pr-16 border-t border-crudo/10 text-xs font-light text-arena-suave">
           <p>© {currentYear} GD Estudio. Todos los derechos reservados.</p>
+          <Link href="/privacidad" className="hover:text-crudo transition-colors">Política de privacidad</Link>
         </div>
       </div>
     </footer>

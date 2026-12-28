@@ -16,7 +16,7 @@ export default function PortfolioGrid() {
             transition={{ duration: 0.6 }}
           >
             <div className="flex items-baseline gap-4 mb-4">
-              <span className="text-sm tracking-[0.25em] text-bronce">01</span>
+              <span className="text-sm tracking-[0.25em] text-bronce-texto">01</span>
               <h2 className="eyebrow">Portfolio</h2>
             </div>
             <h3 className="text-4xl md:text-5xl font-medium text-tierra">

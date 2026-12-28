@@ -1,6 +1,6 @@
+import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import PortfolioGrid from "@/components/PortfolioGrid";
+import ScrollExperience from "@/components/ScrollExperience";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import About from "@/components/About";
@@ -18,17 +18,21 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(homeFaqs)) }}
       />
-      <Navbar />
-      <Hero />
-      <PortfolioGrid />
-      <Services />
-      <Process />
-      <About />
-      <Testimonials />
-      <FAQ />
-      <Contact />
-      <Footer />
-      <WhatsAppButton />
+      <MotionConfig reducedMotion="user">
+        <Navbar />
+        <ScrollExperience />
+        <Services />
+        <Process />
+        {/* Sube por encima de la última etapa del proceso, que queda fija detrás */}
+        <div className="relative bg-marfil">
+          <About />
+          <Testimonials />
+          <FAQ />
+          <Contact />
+        </div>
+        <Footer />
+        <WhatsAppButton />
+      </MotionConfig>
     </main>
   );
 }

@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { EnvelopeIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { trackEvent } from "@/lib/analytics";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { whatsappUrl } from "@/lib/whatsapp";
+import RevealHeading from "./RevealHeading";
 
 export default function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "start 0.25"] });
+  // El panel oscuro llega angosto y se abre hasta ocupar todo el ancho.
+  const panel = useTransform(scrollYProgress, [0, 1], ["inset(0% 5% 0% 5%)", "inset(0% 0% 0% 0%)"]);
+
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -40,7 +48,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-noche">
+    <motion.section
+      id="contact"
+      ref={sectionRef}
+      style={{ clipPath: reduceMotion ? "none" : panel }}
+      className="overflow-x-clip py-24 md:py-32 bg-noche"
+    >
       <div className="container mx-auto px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
@@ -56,9 +69,9 @@ export default function Contact() {
                 <span className="text-sm tracking-[0.25em] text-arena-suave">06</span>
                 <h2 className="eyebrow-dark">Contacto</h2>
               </div>
-              <h3 className="text-4xl md:text-5xl font-medium text-crudo mb-6 text-balance">
+              <RevealHeading className="text-4xl md:text-5xl font-medium text-crudo mb-6 text-balance">
                 Empecemos tu proyecto
-              </h3>
+              </RevealHeading>
               <p className="text-arena-suave font-light text-lg mb-10 leading-relaxed text-balance">
                 Cada gran espacio comienza con una conversación. Contame sobre tu marca, tus objetivos y los desafíos de tu próximo proyecto.
               </p>
@@ -130,7 +143,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
-                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors"
+                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors"
                     placeholder="Tu nombre"
                     required
                   />
@@ -143,7 +156,7 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
-                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors"
+                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors"
                       placeholder="nombre@empresa.com"
                       required
                     />
@@ -154,7 +167,7 @@ export default function Contact() {
                       type="tel"
                       id="phone"
                       name="phone"
-                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors"
+                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors"
                       placeholder="+54 9..."
                     />
                   </div>
@@ -167,9 +180,9 @@ export default function Contact() {
                     name="tipo_proyecto"
                     required
                     defaultValue=""
-                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light focus:outline-none focus:border-arena transition-colors appearance-none cursor-pointer invalid:text-crudo/30"
+                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light focus:outline-none focus:border-arena transition-colors appearance-none cursor-pointer invalid:text-crudo/60"
                   >
-                    <option value="" disabled className="bg-noche text-crudo/50">Seleccioná una opción</option>
+                    <option value="" disabled className="bg-noche text-crudo/60">Seleccioná una opción</option>
                     <option value="Local nuevo" className="bg-noche text-crudo">Local nuevo</option>
                     <option value="Remodelación" className="bg-noche text-crudo">Remodelación</option>
                     <option value="Visualización 3D / Renders" className="bg-noche text-crudo">Visualización 3D / Renders</option>
@@ -184,7 +197,7 @@ export default function Contact() {
                     id="message"
                     name="message"
                     rows={4}
-                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors resize-none"
+                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors resize-none"
                     placeholder="Contame sobre tu proyecto..."
                     required
                   ></textarea>
@@ -207,6 +220,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
