@@ -27,14 +27,15 @@ const sections = [
       "Formulario de contacto: nombre, email, teléfono y el mensaje que nos envíes. El formulario se procesa a través de Web3Forms, que nos reenvía la consulta por email.",
       "WhatsApp y email: los datos que compartas al escribirnos.",
       "Instagram: usamos la API oficial de Instagram (Meta) para publicar contenido en nuestra propia cuenta y para leer y responder los comentarios que reciben nuestras publicaciones. Accedemos solo al nombre de usuario y al texto de esos comentarios.",
-      "Navegación: usamos Cloudflare Web Analytics, que mide visitas de forma agregada, sin cookies y sin identificar a las personas.",
+      "Navegación: usamos Google Analytics para saber qué páginas y secciones se visitan, y cuándo alguien toca un enlace de WhatsApp o email o envía el formulario. Google Analytics usa cookies para distinguir un navegador de otro y procesa esa información en nuestro nombre. No le enviamos tu nombre, email, teléfono ni el mensaje que escribas en el formulario.",
+      "También usamos Cloudflare Web Analytics, que mide visitas de forma agregada y sin cookies.",
     ],
   },
   {
     id: "uso",
     title: "Para qué los usamos",
     body: [
-      "Para responder tus consultas, preparar presupuestos y dar seguimiento a los proyectos, y para gestionar la comunicación de nuestra cuenta de Instagram. No vendemos ni cedemos tus datos a terceros, ni los usamos para publicidad de otras empresas.",
+      "Para responder tus consultas, preparar presupuestos y dar seguimiento a los proyectos, para gestionar la comunicación de nuestra cuenta de Instagram, y para entender cómo se usa el sitio y mejorarlo. No vendemos ni cedemos tus datos a terceros, ni los usamos para publicidad de otras empresas.",
     ],
   },
   {
@@ -42,6 +43,14 @@ const sections = [
     title: "Cuánto tiempo los guardamos",
     body: [
       "Conservamos los datos mientras sean necesarios para atender tu consulta o el proyecto, y luego los eliminamos salvo que una obligación legal nos pida guardarlos.",
+      "Las cookies de Google Analytics duran hasta dos años desde tu última visita, o menos si tu navegador lo limita.",
+    ],
+  },
+  {
+    id: "cookies",
+    title: "Cómo evitar las cookies de medición",
+    body: [
+      "Podés borrar o bloquear las cookies desde la configuración de tu navegador, o instalar el complemento de Google para no participar en Google Analytics: tools.google.com/dlpage/gaoptout. El sitio funciona igual sin ellas.",
     ],
   },
   {
@@ -76,7 +85,7 @@ export default function Privacidad() {
         <div className="max-w-3xl mx-auto">
           <span className="eyebrow mb-6 block">Legal</span>
           <h1 className="text-5xl md:text-6xl font-medium text-tierra mb-6">Política de privacidad</h1>
-          <p className="text-texto-suave font-light mb-16">Última actualización: 7 de octubre de 2026</p>
+          <p className="text-texto-suave font-light mb-16">Última actualización: 28 de diciembre de 2026</p>
 
           <div className="space-y-12">
             {sections.map((section) => (
