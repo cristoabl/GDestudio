@@ -116,7 +116,9 @@ export default function HeroCanvas({ images, index, sceneRef, onFail }: HeroCanv
   const indexRef = useRef(index);
   const [ready, setReady] = useState(false);
 
-  indexRef.current = index;
+  useEffect(() => {
+    indexRef.current = index;
+  }, [index]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
