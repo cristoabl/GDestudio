@@ -13,6 +13,7 @@ import Hero, { HeroContent, heroSlides } from "./Hero";
 import HeroCanvas, { type CanvasScene } from "./HeroCanvas";
 import PortfolioGrid from "./PortfolioGrid";
 import { projects, type Project } from "@/data/projects";
+import { SECTION_DWELL_MS, trackSectionView } from "@/lib/analytics";
 import { panelOpacity, sceneAt, sceneZoom, totalUnits } from "@/lib/scroll-scene";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useStagePosition } from "@/lib/use-stage-position";
@@ -63,6 +64,7 @@ function Stage({ onFail }: { onFail: () => void }) {
   const [slide, setSlide] = useState(0);
   const [activeScene, setActiveScene] = useState(0);
   const [atTop, setAtTop] = useState(true);
+  const [covered, setCovered] = useState(false);
 
   const position = useStagePosition(trackRef, UNITS);
 
@@ -70,6 +72,7 @@ function Stage({ onFail }: { onFail: () => void }) {
     sceneRef.current = canvasScene(value);
     setActiveScene(Math.min(Math.max(Math.round(value - 0.25), 0), projects.length));
     setAtTop(value < 0.02);
+    setCovered(value > UNITS - 0.02);
   });
 
   // El carrusel avanza solo mientras la portada está quieta.
@@ -78,6 +81,14 @@ function Stage({ onFail }: { onFail: () => void }) {
     const timer = setInterval(() => setSlide((prev) => (prev + 1) % heroSlides.length), SLIDE_DURATION);
     return () => clearInterval(timer);
   }, [atTop]);
+
+  useEffect(() => {
+    // Al final del recorrido Servicios ya está tapando el último proyecto.
+    if (activeScene === 0 || covered) return;
+    const section = `proyecto-${projects[activeScene - 1].slug}`;
+    const timer = setTimeout(() => trackSectionView(section), SECTION_DWELL_MS);
+    return () => clearTimeout(timer);
+  }, [activeScene, covered]);
 
   const goTo = (scene: number, behavior: ScrollBehavior = "smooth") => {
     const track = trackRef.current;
