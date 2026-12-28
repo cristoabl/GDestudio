@@ -84,8 +84,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-crudo/10 text-xs font-light text-arena-suave">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 pr-0 md:pr-16 border-t border-crudo/10 text-xs font-light text-arena-suave">
           <p>© {currentYear} GD Estudio. Todos los derechos reservados.</p>
+          <Link href="/privacidad" className="hover:text-crudo transition-colors">Política de privacidad</Link>
         </div>
       </div>
     </footer>
