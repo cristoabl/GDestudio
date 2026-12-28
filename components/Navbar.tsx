@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 const navLinks = [
@@ -16,6 +16,22 @@ const navLinks = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    firstLinkRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -87,11 +103,20 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
+          ref={menuButtonRef}
+          type="button"
           className={`md:hidden z-50 relative p-2 transition-colors duration-300 ${
             mobileMenuOpen ? "text-crudo" : onDark ? "text-crudo" : "text-tierra"
           }`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          onKeyDown={(event) => {
+            if (!mobileMenuOpen || event.key !== "Tab" || !event.shiftKey) return;
+            event.preventDefault();
+            document.querySelector<HTMLAnchorElement>("#mobile-navigation a:last-child")?.focus();
+          }}
+          aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
         >
           {mobileMenuOpen ? (
             <XMarkIcon className="w-6 h-6" />
@@ -102,18 +127,31 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Nav Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
+      {mobileMenuOpen && (
           <motion.div
+            id="mobile-navigation"
+            role="navigation"
+            aria-label="Navegación móvil"
+            onKeyDown={(event) => {
+              if (event.key !== "Tab") return;
+              const links = event.currentTarget.querySelectorAll<HTMLAnchorElement>("a");
+              if (event.shiftKey && document.activeElement === links[0]) {
+                event.preventDefault();
+                menuButtonRef.current?.focus();
+              } else if (!event.shiftKey && document.activeElement === links[links.length - 1]) {
+                event.preventDefault();
+                menuButtonRef.current?.focus();
+              }
+            }}
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
             className="fixed inset-0 bg-noche/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center gap-8"
           >
-            {navLinks.map((link) => (
+            {navLinks.map((link, index) => (
               <Link
                 key={link.name}
+                ref={index === 0 ? firstLinkRef : undefined}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-xl font-normal uppercase tracking-[0.3em] text-arena hover:text-crudo transition-colors"
@@ -129,8 +167,7 @@ export default function Navbar() {
               Hablemos de tu proyecto
             </Link>
           </motion.div>
-        )}
-      </AnimatePresence>
+      )}
     </header>
   );
 }
