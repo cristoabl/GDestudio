@@ -6,6 +6,7 @@ import FacadeDrawing from "./FacadeDrawing";
 import { panelOpacity } from "@/lib/scroll-scene";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useStagePosition } from "@/lib/use-stage-position";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const steps = [
   {
@@ -41,6 +42,11 @@ export default function Process() {
 
 // La última etapa solo necesita medio tramo: se lee y la página sigue.
 const UNITS = steps.length - 0.5;
+
+const CTA = {
+  label: "Empecemos por el tuyo",
+  href: whatsappUrl("Hola, quiero empezar con el relevamiento de mi local."),
+};
 
 function ProcessStage() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -80,6 +86,15 @@ function ProcessStage() {
   const position = useTransform(progress, (value) => value + 1);
   const { scrollYProgress: entering } = useScroll({ target: trackRef, offset: ["start 0.7", "start start"] });
   const progressBar = useTransform(progress, [0, UNITS], [0, 1]);
+  const ctaOpacity = useTransform(position, (value) => panelOpacity(steps.length, value));
+  const ctaPointerEvents = useTransform(ctaOpacity, (value) => (value > 0.5 ? "auto" : "none"));
+
+  // Con el teclado se puede llegar al botón antes de verlo: la escena avanza hasta mostrarlo.
+  const showLastStep = () => {
+    const track = trackRef.current;
+    if (!track || ctaOpacity.get() > 0.5) return;
+    window.scrollTo({ top: track.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" });
+  };
 
   return (
     <section
@@ -111,7 +126,7 @@ function ProcessStage() {
           </div>
         )}
 
-        <div className="container mx-auto px-6 md:px-12 relative h-svh pt-24 pb-24 md:pt-28 md:pb-16 flex flex-col">
+        <div className="container mx-auto px-6 md:px-12 relative h-svh pt-24 pb-24 md:pt-28 lg:pb-16 flex flex-col">
           <div>
             <div className="flex items-baseline gap-4 mb-2 md:mb-4">
               <span className="text-sm tracking-[0.25em] text-arena-suave">03</span>
@@ -125,14 +140,25 @@ function ProcessStage() {
               <FacadeDrawing survey={entering} position={position} className="w-full h-full" />
             </div>
             {/* Todas las etapas comparten la misma celda: el alto es el de la más larga */}
-            <div className="grid">
+            <div className="grid lg:relative">
               {steps.map((step, i) => (
                 <StepPanel key={step.number} step={step} scene={i + 1} position={position} />
               ))}
+              {/* En celular va al pie, al lado del botón flotante de WhatsApp */}
+              <motion.a
+                href={CTA.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onFocus={showLastStep}
+                style={{ opacity: ctaOpacity, pointerEvents: ctaPointerEvents }}
+                className="absolute bottom-7 left-6 right-24 md:left-12 md:right-auto lg:left-0 lg:bottom-auto lg:top-full lg:mt-8 lg:[@media(max-height:760px)]:mt-4 px-4 md:px-8 py-4 bg-crudo text-noche text-center font-normal text-xs md:text-sm uppercase tracking-[0.15em] md:tracking-[0.2em] whitespace-nowrap hover:bg-arena transition-colors"
+              >
+                {CTA.label}
+              </motion.a>
             </div>
           </div>
 
-          <div className="hidden md:block h-px bg-crudo/15 mt-8" aria-hidden="true">
+          <div className="hidden lg:block h-px bg-crudo/15 mt-8" aria-hidden="true">
             <motion.div className="h-full origin-left bg-arena" style={{ scaleX: progressBar }} />
           </div>
         </div>
@@ -156,7 +182,7 @@ function StepPanel({
 
   return (
     <motion.div className="[grid-area:1/1]" style={{ opacity, y }}>
-      <span className="block text-5xl md:text-8xl font-light text-arena/50 mb-3 md:mb-6">{step.number}</span>
+      <span className="block text-5xl md:text-8xl lg:[@media(max-height:760px)]:text-6xl font-light text-arena/50 mb-3 md:mb-6">{step.number}</span>
       <h4 className="text-2xl md:text-4xl font-medium text-crudo mb-3 md:mb-5">{step.title}</h4>
       <p className="text-arena leading-relaxed font-light text-sm md:text-lg max-w-md">{step.description}</p>
     </motion.div>
@@ -221,6 +247,17 @@ function ProcessGrid() {
             </motion.div>
           ))}
         </motion.div>
+
+        <div className="mt-12 text-center">
+          <a
+            href={CTA.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 bg-crudo text-noche font-normal text-sm uppercase tracking-[0.2em] hover:bg-arena transition-colors"
+          >
+            {CTA.label}
+          </a>
+        </div>
       </div>
     </section>
   );

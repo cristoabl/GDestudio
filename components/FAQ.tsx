@@ -9,11 +9,11 @@ export default function FAQ() {
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <div className="flex items-baseline justify-center gap-4 mb-4">
-            <span className="text-sm tracking-[0.25em] text-bronce">05</span>
+            <span className="text-sm tracking-[0.25em] text-bronce-texto">05</span>
             <h2 className="eyebrow">Preguntas Frecuentes</h2>
           </div>
           <RevealHeading className="text-4xl md:text-5xl font-medium text-tierra mb-6">
-            Arquitectura &amp; diseño comercial
+            Lo que conviene saber antes de empezar
           </RevealHeading>
           <p className="text-texto-suave text-lg text-balance font-light leading-relaxed">
             Respondemos tus dudas sobre la creación de locales comerciales exitosos.
