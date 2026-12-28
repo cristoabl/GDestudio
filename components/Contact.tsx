@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { EnvelopeIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { trackEvent } from "@/lib/analytics";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { whatsappUrl } from "@/lib/whatsapp";
+import RevealHeading from "./RevealHeading";
 
 export default function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "start 0.25"] });
+  // El panel oscuro llega angosto y se abre hasta ocupar todo el ancho.
+  const panel = useTransform(scrollYProgress, [0, 1], ["inset(0% 5% 0% 5%)", "inset(0% 0% 0% 0%)"]);
+
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -40,7 +48,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-noche">
+    <motion.section
+      id="contact"
+      ref={sectionRef}
+      style={{ clipPath: reduceMotion ? "none" : panel }}
+      className="py-24 md:py-32 bg-noche"
+    >
       <div className="container mx-auto px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
@@ -56,9 +69,9 @@ export default function Contact() {
                 <span className="text-sm tracking-[0.25em] text-arena-suave">06</span>
                 <h2 className="eyebrow-dark">Contacto</h2>
               </div>
-              <h3 className="text-4xl md:text-5xl font-medium text-crudo mb-6 text-balance">
+              <RevealHeading className="text-4xl md:text-5xl font-medium text-crudo mb-6 text-balance">
                 Empecemos tu proyecto
-              </h3>
+              </RevealHeading>
               <p className="text-arena-suave font-light text-lg mb-10 leading-relaxed text-balance">
                 Cada gran espacio comienza con una conversación. Contame sobre tu marca, tus objetivos y los desafíos de tu próximo proyecto.
               </p>
@@ -207,6 +220,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
