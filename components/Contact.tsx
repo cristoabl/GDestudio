@@ -52,7 +52,7 @@ export default function Contact() {
       id="contact"
       ref={sectionRef}
       style={{ clipPath: reduceMotion ? "none" : panel }}
-      className="py-24 md:py-32 bg-noche"
+      className="overflow-x-clip py-24 md:py-32 bg-noche"
     >
       <div className="container mx-auto px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
@@ -143,7 +143,7 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
-                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors"
+                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors"
                     placeholder="Tu nombre"
                     required
                   />
@@ -156,7 +156,7 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
-                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors"
+                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors"
                       placeholder="nombre@empresa.com"
                       required
                     />
@@ -167,7 +167,7 @@ export default function Contact() {
                       type="tel"
                       id="phone"
                       name="phone"
-                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors"
+                      className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors"
                       placeholder="+54 9..."
                     />
                   </div>
@@ -180,9 +180,9 @@ export default function Contact() {
                     name="tipo_proyecto"
                     required
                     defaultValue=""
-                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light focus:outline-none focus:border-arena transition-colors appearance-none cursor-pointer invalid:text-crudo/30"
+                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light focus:outline-none focus:border-arena transition-colors appearance-none cursor-pointer invalid:text-crudo/60"
                   >
-                    <option value="" disabled className="bg-noche text-crudo/50">Seleccioná una opción</option>
+                    <option value="" disabled className="bg-noche text-crudo/60">Seleccioná una opción</option>
                     <option value="Local nuevo" className="bg-noche text-crudo">Local nuevo</option>
                     <option value="Remodelación" className="bg-noche text-crudo">Remodelación</option>
                     <option value="Visualización 3D / Renders" className="bg-noche text-crudo">Visualización 3D / Renders</option>
@@ -197,7 +197,7 @@ export default function Contact() {
                     id="message"
                     name="message"
                     rows={4}
-                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/30 focus:outline-none focus:border-arena transition-colors resize-none"
+                    className="w-full bg-transparent border-b border-crudo/25 px-0 py-3 text-crudo font-light placeholder:text-crudo/60 focus:outline-none focus:border-arena transition-colors resize-none"
                     placeholder="Contame sobre tu proyecto..."
                     required
                   ></textarea>

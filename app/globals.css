@@ -17,7 +17,8 @@
   --color-marfil: #f2ede4; /* fondo de página */
   --color-linea: #ddd2c2; /* bordes y divisores sobre claro */
   --color-texto: #5c5040; /* cuerpo de texto sobre claro */
-  --color-texto-suave: #7a6b54; /* texto secundario sobre claro */
+  --color-bronce-texto: #735f45; /* bronce para letra chica sobre claro: contraste 4.5:1 */
+  --color-texto-suave: #6f5f49; /* texto secundario sobre claro */
   --color-arena-suave: #a0917a; /* texto secundario sobre oscuro */
 
   --color-background: var(--color-marfil);
@@ -46,7 +47,7 @@
   }
   /* Etiqueta editorial: mayúsculas con tracking amplio, acento Bronce */
   .eyebrow {
-    @apply text-xs font-normal uppercase tracking-[0.35em] text-bronce;
+    @apply text-xs font-normal uppercase tracking-[0.35em] text-bronce-texto;
   }
   .eyebrow-dark {
     @apply text-xs font-normal uppercase tracking-[0.35em] text-arena-suave;

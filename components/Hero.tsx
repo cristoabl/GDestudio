@@ -59,18 +59,18 @@ export function HeroContent() {
         <div className="flex items-center justify-center divide-x divide-crudo/20">
           <div className="px-3 sm:px-6 text-center">
             <CountUp value={10} prefix="+" className="block text-2xl md:text-3xl font-medium text-crudo" />
-            <span className="text-[10px] md:text-xs text-arena-suave uppercase tracking-[0.2em]">Años de experiencia</span>
+            <span className="text-[10px] md:text-xs text-arena uppercase tracking-[0.2em]">Años de experiencia</span>
           </div>
           <div className="px-3 sm:px-6 text-center">
             <CountUp value={50} prefix="+" className="block text-2xl md:text-3xl font-medium text-crudo" />
-            <span className="text-[10px] md:text-xs text-arena-suave uppercase tracking-[0.2em]">Proyectos comerciales</span>
+            <span className="text-[10px] md:text-xs text-arena uppercase tracking-[0.2em]">Proyectos comerciales</span>
           </div>
           <div className="px-3 sm:px-6 text-center">
             <CountUp value={100} suffix="%" className="block text-2xl md:text-3xl font-medium text-crudo" />
-            <span className="text-[10px] md:text-xs text-arena-suave uppercase tracking-[0.2em]">Llave en mano</span>
+            <span className="text-[10px] md:text-xs text-arena uppercase tracking-[0.2em]">Llave en mano</span>
           </div>
         </div>
-        <p className="[@media(max-height:760px)]:hidden text-[11px] md:text-sm text-arena-suave font-light tracking-wide px-4 text-balance leading-relaxed">
+        <p className="[@media(max-height:760px)]:hidden text-[11px] md:text-sm text-arena font-light tracking-wide px-4 text-balance leading-relaxed">
           Marcas que confiaron:{" "}
           <span className="text-arena">Rústico · La Dolfina · Arka · Zhoue · Crocco</span>
         </p>

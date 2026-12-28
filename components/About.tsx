@@ -51,7 +51,7 @@ export default function About() {
             className="flex flex-col justify-center"
           >
             <div className="flex items-baseline gap-4 mb-4">
-              <span className="text-sm tracking-[0.25em] text-bronce">04</span>
+              <span className="text-sm tracking-[0.25em] text-bronce-texto">04</span>
               <h2 className="eyebrow">El Estudio</h2>
             </div>
             <RevealHeading className="text-4xl md:text-5xl font-medium text-tierra mb-8">
@@ -73,11 +73,11 @@ export default function About() {
             <div className="grid grid-cols-2 gap-8 border-t border-linea pt-8">
               <div>
                 <CountUp value={10} prefix="+" className="block text-4xl font-medium text-tierra mb-2" />
-                <span className="text-xs text-bronce uppercase tracking-[0.25em]">Años Experiencia</span>
+                <span className="text-xs text-bronce-texto uppercase tracking-[0.25em]">Años Experiencia</span>
               </div>
               <div>
                 <CountUp value={50} prefix="+" className="block text-4xl font-medium text-tierra mb-2" />
-                <span className="text-xs text-bronce uppercase tracking-[0.25em]">Proyectos Retail</span>
+                <span className="text-xs text-bronce-texto uppercase tracking-[0.25em]">Proyectos Retail</span>
               </div>
             </div>
           </motion.div>

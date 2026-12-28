@@ -51,7 +51,7 @@ export default function Navbar() {
           <span className="text-[26px] leading-none font-medium tracking-wide">GD</span>
           <span
             className={`text-[11px] font-normal tracking-[0.5em] transition-colors duration-300 ${
-              onDark ? "text-arena" : "text-bronce"
+              onDark ? "text-arena" : "text-bronce-texto"
             }`}
           >
             ESTUDIO
@@ -59,12 +59,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-8 items-center">
+        <nav className="hidden md:flex gap-4 lg:gap-8 items-center">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className={`text-xs font-normal uppercase tracking-[0.2em] whitespace-nowrap transition-colors duration-300 ${
+              className={`text-xs font-normal uppercase tracking-[0.1em] lg:tracking-[0.2em] whitespace-nowrap transition-colors duration-300 ${
                 onDark
                   ? "text-crudo/80 hover:text-crudo"
                   : "text-texto-suave hover:text-tierra"
@@ -75,7 +75,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/#contact"
-            className={`ml-4 px-6 py-2.5 text-xs font-normal uppercase tracking-[0.2em] transition-colors duration-300 ${
+            className={`lg:ml-4 px-4 lg:px-6 py-2.5 text-xs font-normal uppercase tracking-[0.1em] lg:tracking-[0.2em] transition-colors duration-300 ${
               onDark
                 ? "bg-crudo text-noche hover:bg-arena"
                 : "bg-noche text-crudo hover:bg-tierra"

@@ -207,7 +207,7 @@ export default async function ServicePage({ params }: { params: Params }) {
               href={`/servicios/${other.slug}`}
               className="group p-8 md:p-16 flex flex-col hover:bg-marfil transition-colors"
             >
-              <span className="text-[10px] uppercase tracking-[0.3em] text-bronce mb-3">Otro servicio</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-bronce-texto mb-3">Otro servicio</span>
               <span className="text-xl md:text-3xl font-medium text-tierra group-hover:translate-x-2 transition-transform">
                 {other.title}
               </span>

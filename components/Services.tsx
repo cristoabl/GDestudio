@@ -62,7 +62,7 @@ export default function Services() {
             transition={{ duration: 0.6 }}
           >
             <div className="flex items-baseline justify-center gap-4 mb-4">
-              <span className="text-sm tracking-[0.25em] text-bronce">02</span>
+              <span className="text-sm tracking-[0.25em] text-bronce-texto">02</span>
               <h2 className="eyebrow">Especialidad</h2>
             </div>
             <RevealHeading className="text-4xl md:text-5xl font-medium text-tierra mb-6">
@@ -98,7 +98,7 @@ export default function Services() {
               </p>
               <Link
                 href={service.href}
-                className="text-xs uppercase tracking-[0.25em] text-bronce hover:text-tierra transition-colors"
+                className="text-xs uppercase tracking-[0.25em] text-bronce-texto hover:text-tierra transition-colors"
               >
                 Ver servicio →
               </Link>

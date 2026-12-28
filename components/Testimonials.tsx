@@ -64,7 +64,7 @@ export default function Testimonials() {
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
               <footer className="border-t border-linea pt-6">
-                <span className="block text-bronce text-xs font-normal uppercase tracking-[0.3em]">{testimonial.company}</span>
+                <span className="block text-bronce-texto text-xs font-normal uppercase tracking-[0.3em]">{testimonial.company}</span>
               </footer>
             </motion.blockquote>
           ))}
