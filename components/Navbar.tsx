@@ -19,7 +19,12 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      // Sobre las escenas a pantalla completa la barra sigue transparente.
+      const overStage = [...document.querySelectorAll("[data-immersive]")].some((stage) => {
+        const { top, bottom } = stage.getBoundingClientRect();
+        return top <= 40 && bottom > 40;
+      });
+      setIsScrolled(window.scrollY > 50 && !overStage);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
